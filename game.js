@@ -7,7 +7,8 @@ const LINKS = {
   mid: '#',
   high: '#',
   test: 'https://docs.google.com/forms/d/e/1FAIpQLSewzVU9q5xSpPMbCt2T2qfNkaPCwfLVwHCHU-HcSUoaKdD5Hw/viewform',
-  assess: '#'   // رابط نشاط LearningApps
+  assess: 'https://learningapps.org/display?v=psj15aqhj26',   // LearningApps 1: تصنيف دفع أو سحب
+  assess2: 'https://learningapps.org/display?v=pq2t7266226'    // LearningApps 2: اتجاه القوة وأثرها
 };
 
 const IMG = n => `assets/img/low_${n}`;
@@ -187,6 +188,11 @@ function renderBadges() {
 function next() { done++; progress(); curStep++; runStep(); }
 function nextBtn(label = 'التالي') { btn(label, 'main', next); }
 
+function assessBtns() {
+  btn('التقييم 1: دفع أم سحب؟', 'main', () => window.open(LINKS.assess, '_blank'));
+  btn('التقييم 2: اتجاه القوة وأثرها', 'main', () => window.open(LINKS.assess2, '_blank'));
+}
+
 // ---------- الخريطة ----------
 function showMap() {
   curStep = 0; clearScene(); setBg('bg_park');
@@ -202,7 +208,7 @@ function showMap() {
   scene.appendChild(m);
   const mid = state.unlocked >= 3 ? 'g_map_done' : 'g_map';
   panel(MSG[mid], mid);
-  if (state.unlocked >= 3) btn('ابدأ التقييم', 'main', () => window.open(LINKS.assess, '_blank'));
+  if (state.unlocked >= 3) assessBtns();
 }
 
 function startStation(i) {
@@ -353,7 +359,7 @@ function doBadge(step, st) {
   scene.appendChild(t);
   panel(step.say, step.id);
   if (curStation < 2) btn('المحطة التالية', 'main', () => { done++; startStation(curStation + 1); });
-  else { btn('ابدأ التقييم', 'main', () => window.open(LINKS.assess, '_blank')); }
+  else assessBtns();
   btn('خريطة المحطات', '', showMap);
 }
 
