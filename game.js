@@ -296,10 +296,12 @@ function doDrag(step) {
   };
 }
 
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
 function doSort(step) {
   const wrap = document.createElement('div'); wrap.className = 'cards'; scene.appendChild(wrap);
   let sel = null, left = step.cards.length;
-  step.cards.forEach(([name, kind]) => {
+  shuffle(step.cards.slice()).forEach(([name, kind]) => {
     const c = document.createElement('img'); c.src = JPG(name); c.className = 'card'; c.alt = '';
     c.dataset.kind = kind;
     c.onclick = () => { wrap.querySelectorAll('.card').forEach(x => x.classList.remove('sel')); c.classList.add('sel'); sel = c; feedback.textContent = ''; };
