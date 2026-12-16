@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوم مع سارة وأحمد في الحي | المسار المنخفض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">⭐ <span id="stars">0</span></div>
+  <div class="progress"><div id="progressFill"></div></div>
+  <div class="badges" id="badgeBar"></div>
+</header>
+
+<main id="app">
+  <div id="stage" class="stage">
+    <div id="scene" class="scene"></div>
+    <div id="panel" class="panel">
+      <button id="replay" class="replay" title="أعد سماع التعليمة" aria-label="أعد سماع التعليمة">🔊</button>
+      <p id="prompt" class="prompt"></p>
+      <div id="options" class="options"></div>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+    </div>
+  </div>
+</main>
+
+<nav class="pathnav">
+  <a id="navGoal" href="#">واجهة الهدف</a>
+  <a id="navMid" href="#">المسار المتوسط</a>
+  <a id="navHigh" href="#">المسار المرتفع</a>
+  <a id="navTest" href="#" target="_blank" rel="noopener">الاختبار التشخيصي</a>
+</nav>
+
+<script src="game.js"></script>
+</body>
+</html>
